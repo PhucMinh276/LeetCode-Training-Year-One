@@ -4,12 +4,16 @@ try:
     price = float(input("Enter price per item: "))
     quantity = int(input("Enter quantity: "))
     cash_received = float(input("Enter cash received: "))
-
+    TAX_CONSTANT = 0.13
 
     Subtotal = float( price * quantity)
-    tax = float(0.13 * Subtotal)
+    tax = float(TAX_CONSTANT * Subtotal)
     change = cash_received - (Subtotal + tax)
     if quantity == 0:
+        print("Error: Invalid input")
+    elif quantity < 0:
+        print("Error: Invalid input")
+    elif price < 0:
         print("Error: Invalid input")
     elif change < 0:
         print("Error: not enough cash")
