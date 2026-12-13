@@ -27,10 +27,18 @@ def report(students):
     
 def avg_class(students):
     total_score = 0
-    for _,_, score in students:
-        total_score += sum(score)
-        avg_total = total_score / len(total_score)
+    for student in students:
+        _,_,_,avg = student
+        total_score += avg
+    class_avg = total_score / len(students)
+    return class_avg
+def highest_avg(students):
+    return max(students, lambda student: student[3])
+
+
 
 students_with_avg =  report(students)
-
-avg_class(students_with_avg)
+class_avg = avg_class(students_with_avg)
+print(f"Class average score {class_avg:.2f}")
+highest = highest_avg(students_with_avg)
+print(f"Highest Avg: {highest}")
