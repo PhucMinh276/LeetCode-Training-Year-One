@@ -19,7 +19,7 @@ def count_pass(students):
             pass_student.append(name)
         else:
             fail_count += 1
-    pass_rate = (pass_count / student_num) * 100
+    pass_rate = ((pass_count / student_num) * 100) if student_num > 0 else 0
     return pass_count,fail_count,pass_rate,pass_student
 passed,failed,rate,name = count_pass(students)
 print("Passed:",passed)
