@@ -1,6 +1,25 @@
-students = [("S001","Alice",[85,90,78]),
-    ("S002","Bob",[70,65,80]),
-    ("S003","Charlie",[95,92,98])]
+students =  [
+    ("S001", "Alice",   [85, 90, 78]),
+    ("S002", "Bob",     [70, 65, 80]),
+    ("S003", "Charlie", [95, 92, 98]),
+    ("S004", "David",   [55, 60, 50]),
+    ("S005", "Emma",    [88, 88, 88]),
+    ("S006", "Frank",   [60, 60, 60]),
+    ("S007", "Grace",   [100, 95, 90]),
+    ("S008", "Henry",   [45, 55, 65]),
+    ("S009", "Isabella",[78, 85, 82]),
+    ("S010", "Jack",    [92, 75, 88]),
+    ("S011", "Kevin",   [30, 40, 35]),
+    ("S012", "Lily",    [82, 82, 82]),
+    ("S013", "Michael", [67, 72, 69]),
+    ("S014", "Nora",    [90, 90, 90]),
+    ("S015", "Oliver",  [50, 50, 50]),
+    ("S016", "Sophia",  [100, 100, 100]),
+    ("S017", "Thomas",  [0, 80, 70]),
+    ("S018", "Victoria",[75, 75, 75]),
+    ("S019", "William", [65, 95, 85]),
+    ("S020", "Zoe",     [85, 95, 95])
+]
 
 def grade_students(avg):
     if avg >= 90:
@@ -50,9 +69,21 @@ def count_pass_fail(students):
     return pass_count, fail_count
 
 def sort_students(students):
-   return sorted(students, key=lambda x: x[3], reverse=True)
+    return sorted(students, key=lambda x: x[3], reverse=True)
 
-
+def subject_stat(students):
+    math_total = 0
+    programming_total = 0
+    data_base_total = 0
+    for student in students:
+        _,_,scores,_,_ = student 
+        math_total += scores[0]
+        programming_total += scores[1]
+        data_base_total += scores[2]
+    math_avg = math_total / len(students)
+    programming_avg = programming_total / len(students)
+    data_base_avg = data_base_total / len(students)
+    return math_avg, programming_avg, data_base_avg
 
 
 
@@ -75,6 +106,11 @@ print(f"Lowest Avg: {lowest}")
 #Task 2.4 - Count Pass and Fail
 pass_count,fail_count  = count_pass_fail(students_with_avg)
 print(f"Pass:{pass_count}|Fail: {fail_count}")
+
 #Task 3 - Sort average
 sort_avg = sort_students(students_with_avg)
 print(sort_avg)
+
+#Task 4 - Subject average
+math_avg,programming_avg,data_base_avg = subject_stat(students_with_avg)
+print(f"Math Avg:{math_avg:.2f}, Programming Avg:{programming_avg:.2f},Data Base Avg:{data_base_avg}")
