@@ -18,9 +18,17 @@ students =  [
     ("S017", "Thomas",  [0, 80, 70]),
     ("S018", "Victoria",[75, 75, 75]),
     ("S019", "William", [65, 95, 85]),
-    ("S020", "Zoe",     [85, 95, 95])
-]
-
+    ("S020", "Zoe",     [85, 95, 95])]
+students_test_sample = [
+    ("S001", "Alice", [85, 90, 78]),
+    ("S002", "Bob", [70, 65, 80]),
+    ("S001", "Alice Smith", [95, 95, 95]),
+    ("S003", "", [80, 80, 80]),
+    ("S004", "David", [55, 60]),
+    ("S005", "Emma", [88, 88, 88]),
+    ("S006", "Frank", [60, 60, 105]),
+    ("S007", "Grace", [100, 95, 90]),
+    ("S008", "Phuc", [15,20,"b"])]
 def grade_students(avg):
     if avg >= 90:
         return "A"
@@ -72,21 +80,58 @@ def sort_students(students):
     return sorted(students, key=lambda x: x[3], reverse=True)
 
 def subject_stat(students):
-    math_total = 0
-    programming_total = 0
-    data_base_total = 0
-    for student in students:
-        _,_,scores,_,_ = student 
-        math_total += scores[0]
-        programming_total += scores[1]
-        data_base_total += scores[2]
-    math_avg = math_total / len(students)
-    programming_avg = programming_total / len(students)
-    data_base_avg = data_base_total / len(students)
-    return math_avg, programming_avg, data_base_avg
+    math_array = [ s[2][0] for s in students ]
+    programming_array = [ s[2][1] for s in students ]
+    data_base_array = [ s[2][2] for s in students ]
+    math_avg = sum(math_array) / len(students)
+    programming_avg = sum(programming_array) / len(students)
+    data_base_avg = sum(data_base_array) / len(students)
+    max_avg = max([math_avg,programming_avg,data_base_avg])
+    return math_avg, programming_avg, data_base_avg,max_avg
+    
+    
+    # math_total = 0 
+    # programming_total = 0
+    # data_base_total = 0
+    # for student in students:
+    #     _,_,scores,_,_ = student 
+    #     math_total += scores[0]
+    #     programming_total += scores[1]
+    #     data_base_total += scores[2]
+    # math_avg = math_total / len(students)
+    # programming_avg = programming_total / len(students)
+    # data_base_avg = data_base_total / len(students)
+    # return math_avg, programming_avg, data_base_avg
 
 
-
+def validate_data(students_test_sample):
+    valid_students = []
+    rejected_students = []
+    seen_ids = set()
+    for student in students_test_sample:
+        student_id,name,scores = student
+        #check duplicate
+        if student_id in seen_ids:
+            rejected_students.append((student, "Duplicated student ID"))
+            continue
+        seen_ids.add(student_id)
+        #check empty Name
+        if not name or not name.strip():
+            rejected_students.append((student,"Empty Name"))
+            continue
+        if not student_id or not student_id.strip():
+            rejected_students.append((student,"Empty ID"))
+            continue
+        if len(scores) != 3:
+            rejected_students.append((student,"Not enough scores"))
+            continue
+        #check score in range 0,100
+        if any(not isinstance(s, (int,float)) or not 0<= s <= 100 for s in scores) :
+            rejected_students.append((student, "Score not in range 0,100"))
+            continue
+        valid_students.append(student)
+        
+    return valid_students, rejected_students
 
 #task 1 - student report
 students_with_avg =  report(students)
@@ -112,5 +157,8 @@ sort_avg = sort_students(students_with_avg)
 print(sort_avg)
 
 #Task 4 - Subject average
-math_avg,programming_avg,data_base_avg = subject_stat(students_with_avg)
-print(f"Math Avg:{math_avg:.2f}, Programming Avg:{programming_avg:.2f},Data Base Avg:{data_base_avg}")
+math_avg,programming_avg,data_base_avg,max_avg = subject_stat(students_with_avg)
+print(f"Math Avg:{math_avg:.2f}, Programming Avg:{programming_avg:.2f},Data Base Avg:{data_base_avg},Max Avg:{max_avg}")
+#Task 5
+valid_student,rejected_student = validate_data(students_test_sample)
+print(valid_student,rejected_student)
